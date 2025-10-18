@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  context7-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: context7-mcp
+    environment:
+      # Set your Context7 API key here or in .env file
+      - CONTEXT7_API_KEY=${CONTEXT7_API_KEY}
+      - MCP_TRANSPORT=stdio
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+    # Optional: Volume mount if you need to persist data
+    # volumes:
+    #   - ./data:/app/data
