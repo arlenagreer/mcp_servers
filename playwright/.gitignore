@@ -1,0 +1,6 @@
+# Docker volumes and data
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

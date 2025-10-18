@@ -1,0 +1,24 @@
+services:
+  playwright-mcp:
+    build: .
+    container_name: playwright-mcp
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    # Browsers require significant memory
+    shm_size: 2gb
+    environment:
+      - NODE_ENV=production
+      - DISPLAY=:99
+    # Security options for browsers
+    security_opt:
+      - seccomp:unconfined
+    # Keep container running - MCP server is invoked via docker exec when needed
+    command: tail -f /dev/null
+    # Healthcheck just verifies container is alive
+    healthcheck:
+      test: ["CMD", "true"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
