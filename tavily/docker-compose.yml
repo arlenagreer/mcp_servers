@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  tavily-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tavily-mcp
+    environment:
+      # Set your Tavily API key here or in .env file
+      - TAVILY_API_KEY=${TAVILY_API_KEY}
+      - MCP_TRANSPORT=stdio
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+    # Keep container running - MCP server is invoked via docker exec when needed
+    command: tail -f /dev/null
+    healthcheck:
+      test: ["CMD", "true"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s

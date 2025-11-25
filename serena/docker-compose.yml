@@ -1,0 +1,28 @@
+services:
+  serena-mcp:
+    build:
+      context: .
+      target: production
+    container_name: serena-mcp
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    environment:
+      - SERENA_DOCKER=1
+    volumes:
+      # Mount temp_clone directory which contains the source code
+      - ./temp_clone:/workspaces/serena-src:ro
+      # Persist Serena's memory and session data
+      - ./data/.serena:/root/.serena
+    ports:
+      - "9121:9121"     # MCP server port
+      - "24282:24282"   # Dashboard port
+    # Keep container running - MCP server is invoked via docker exec when needed
+    command: tail -f /dev/null
+    # Healthcheck verifies container is alive
+    healthcheck:
+      test: ["CMD", "true"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s

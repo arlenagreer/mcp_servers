@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  sequential-thinking-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sequential-thinking-mcp
+    environment:
+      - MCP_TRANSPORT=stdio
+      - NODE_ENV=production
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+    # Keep container running - MCP server is invoked via docker exec when needed
+    command: tail -f /dev/null
+    healthcheck:
+      test: ["CMD", "true"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s

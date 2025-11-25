@@ -1,0 +1,21 @@
+services:
+  gmail-mcp:
+    build: .
+    container_name: gmail-mcp
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    environment:
+      - NODE_ENV=production
+    volumes:
+      # Mount credentials directory to persist OAuth tokens
+      - ./credentials:/app/.credentials
+    # Keep container running - MCP server is invoked via docker exec when needed
+    command: tail -f /dev/null
+    # Healthcheck just verifies container is alive
+    healthcheck:
+      test: ["CMD", "true"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
